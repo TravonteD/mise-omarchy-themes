@@ -98,7 +98,8 @@ make_theme "$T/src/omarchy-bad-theme" "$T/repos/omarchy-bad-theme.git"
 echo invalid > "$T/src/omarchy-bad-theme/INVALID"
 git -C "$T/src/omarchy-bad-theme" add INVALID
 git -C "$T/src/omarchy-bad-theme" commit -qm invalid
-git -C "$T/src/omarchy-bad-theme" push -q "$T/repos/omarchy-bad-theme.git" HEAD:master
+git -C "$T/src/omarchy-bad-theme" tag -f v2.0.0
+git -C "$T/src/omarchy-bad-theme" push -q --force "$T/repos/omarchy-bad-theme.git" HEAD:master v2.0.0
 make_theme "$T/other/omarchy-demo-theme" "$T/other-repos/omarchy-demo-theme.git"
 
 URL="file://$T/repos/omarchy-demo-theme.git"
